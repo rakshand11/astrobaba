@@ -1,0 +1,21 @@
+import express from "express";
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+dotenv.config();
+const app = express();
+const PORT = process.env.PORT || 3000;
+const connectToDB = async () => {
+    try {
+        const mongo_uri = process.env.MONGO_URI || "";
+        await mongoose.connect(mongo_uri);
+        console.log("server is connected to database");
+    }
+    catch (error) {
+        console.log("server is not connected to database", error);
+    }
+};
+connectToDB();
+app.listen(PORT, () => {
+    console.log(`server is running on port ${PORT}`);
+});
+//# sourceMappingURL=index.js.map
