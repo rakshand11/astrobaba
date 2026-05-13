@@ -1,6 +1,7 @@
 import express from "express"
 import dotenv from "dotenv"
 import mongoose from "mongoose"
+import { userRouter } from "./route/user.route.js"
 dotenv.config()
 
 const app = express()
@@ -17,6 +18,9 @@ const connectToDB = async () => {
 }
 
 connectToDB()
+
+app.use(express.json())
+app.use("/api/user", userRouter)
 app.listen(PORT, () => {
     console.log(`server is running on port ${PORT}`)
 })
