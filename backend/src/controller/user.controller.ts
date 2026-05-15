@@ -67,8 +67,8 @@ export const loginUser = async (req: Request, res: Response) => {
 
         res.cookie("userToken", token, {
             httpOnly: true,
-            secure: true,
-            sameSite: "none",
+            secure: false,
+            sameSite: "lax",
             maxAge: 30 * 24 * 60 * 60 * 1000
         })
         res.status(200).json({
@@ -76,7 +76,8 @@ export const loginUser = async (req: Request, res: Response) => {
             user: {
                 _id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                onboardingComplete: user.onboardingComplete
             }
 
         })

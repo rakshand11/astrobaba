@@ -17,6 +17,31 @@ const userSchema = new Schema({
     refreshToken: {
         type: String,
         default: null
+    },
+    dateOfBirth: {
+        type: Date,
+        default: null
+    },
+    timeOfBirth: {
+        type: String,
+        default: null
+    },
+    placeOfBirth: {
+        type: String,
+        default: null
+    },
+    sunSign: {
+        type: String,
+        lowercase: true,
+        enum: [
+            "aries", "taurus", "gemini", "cancer", "leo", "virgo",
+            "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces", null
+        ],
+        default: null
+    },
+    onboardingComplete: {
+        type: Boolean,
+        default: false
     }
 
 }, { timestamps: true })

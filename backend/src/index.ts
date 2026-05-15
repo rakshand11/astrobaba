@@ -2,6 +2,10 @@ import express from "express"
 import dotenv from "dotenv"
 import mongoose from "mongoose"
 import { userRouter } from "./route/user.route.js"
+import horoscopeRouter from "./route/horoscope.route.js"
+import onboardingRouter from "./route/onboarding.route.js"
+import cors from "cors"
+import cookieParser from "cookie-parser"
 dotenv.config()
 
 const app = express()
@@ -17,10 +21,19 @@ const connectToDB = async () => {
     }
 }
 
+app.use(cors({
+    origin: "http://localhost:5173",  // your frontend url
+    credentials: true
+}));
+
+
 connectToDB()
 
+app.use(cookieParser());
 app.use(express.json())
 app.use("/api/user", userRouter)
+app.use("/api/horoscope", horoscopeRouter)
+app.use("/api/onboarding", onboardingRouter)
 app.listen(PORT, () => {
     console.log(`server is running on port ${PORT}`)
 })
