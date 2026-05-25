@@ -6,6 +6,7 @@ import horoscopeRouter from "./route/horoscope.route.js"
 import onboardingRouter from "./route/onboarding.route.js"
 import cors from "cors"
 import cookieParser from "cookie-parser"
+import { birthChartRouter } from "./route/birthChart.route.js"
 dotenv.config()
 
 const app = express()
@@ -22,7 +23,7 @@ const connectToDB = async () => {
 }
 
 app.use(cors({
-    origin: "http://localhost:5173",  // your frontend url
+    origin: "http://localhost:5173",
     credentials: true
 }));
 
@@ -34,6 +35,7 @@ app.use(express.json())
 app.use("/api/user", userRouter)
 app.use("/api/horoscope", horoscopeRouter)
 app.use("/api/onboarding", onboardingRouter)
+app.use("/api/birthChart", birthChartRouter)
 app.listen(PORT, () => {
     console.log(`server is running on port ${PORT}`)
 })
